@@ -4,7 +4,7 @@ description: Método para hacer vídeos verticales de producto (1080×1920, 25-3
 license: Apache-2.0
 compatibility: Proyecto Remotion 4 con three.js, Node.js, uv (Python 3.10+) y ffmpeg. El sonido con ElevenLabs es opcional y necesita red y una clave propia. Solo se ha probado en Windows.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Vídeo demo SaaS vertical
@@ -27,6 +27,9 @@ Lee la referencia de cada paso solo cuando llegues a él:
 | **Elementos de interfaz del mercado** replicados en código (interruptor, deslizador, segmentado, botón con estados, isla, notificaciones, calendario, contador, anillos, gráficos, paleta ⌘K…): catálogo, cómo se mueve cada uno, el toque conductor y el marco con el nombre | `references/elementos-ui.md` |
 | Voz: modelo, elección de voz, tono por escena, marcas en español, tomas, colocación y palabras a fotogramas | `references/voz.md` |
 | Efectos, paquete de sonido, sonido inmersivo, música, mezcla en Remotion, picos y silencios | `references/sonido.md` |
+| **Ritmo y fluidez**: la imagen colgada de la música (calma en cámara lenta, vacío, drop con más elementos, cada elemento escuchando a su instrumento), golpes en capas, vídeos con transparencia y masterizado | `references/ritmo.md` |
+| **Recursos de calidad**: de la referencia (Pinterest, Dribbble) al recurso con licencia, su registro, el recorte y el montaje en capas con paralaje | `references/recursos.md` |
+| **Criterio profesional**: 18 reglas de estudio con su fuente (match cut en el punto más rápido, un solo color fuerte, movimiento antes de 1 s, empujones de cámara) y la lista de revisión antes de entregar | `references/criterio-profesional.md` |
 | Render, medidas, hojas de contacto y lista de fallos ya vistos | `references/revision.md` |
 | Cerrar con una lección y compartirla (opcional) | `references/lecciones.md` |
 
@@ -51,7 +54,7 @@ Lee la referencia de cada paso solo cuando llegues a él:
 1. **Fuentes y guion.** Reúne pantallas, textos y colores reales. Escribe el guion por actos y las frases de voz (`references/estructura.md` y `references/voz.md`). Enséñale al usuario el guion y los actos antes de construir.
 2. **Voz primero, si la hay.** Genera las tomas, elige y colócalas en `timeline.json`: con eso quedan fijos los fotogramas de cada palabra. Sin voz, fija las constantes del guion y genera la música con tramos en esos fotogramas.
 3. **Imagen.** Parte de la plantilla en lugar de empezar de cero: copia `assets/codigo/` a tu proyecto, rellena `ajustes.ts` y pon las capturas reales en los huecos de las pantallas. Cambia los actos solo si la historia del producto lo pide (`references/estructura.md`).
-4. **Sonido.** Efectos del paquete (o nuevos con los mismos prompts), música por tramos con el golpe final en la marca, nivelada y bajo la voz.
+4. **Sonido y ritmo.** Saca el mapa de la música con `scripts/pulso.py` antes de animar y cuelga de él la velocidad, los cortes y cuántos elementos hay en pantalla (`assets/codigo/pulso.ts`). Efectos del paquete, con los momentos grandes en capas (`scripts/capas.py`), un ambiente que manda en la calma y se retira en el drop, música nivelada y bajo la voz. Al final, `scripts/masterizar.py` y `scripts/sincronia.py` (`references/ritmo.md`).
 5. **Revisión medida.** Fotogramas sueltos de cada entrada y cada relevo, borrador a media resolución, hoja de contacto, volumen y silencios (`references/revision.md`). Arregla, vuelve a medir y entrega pronto. La perfección viene en la siguiente vuelta.
 6. **Entrega.** MP4 final renderizado en PNG, con su volumen, su pico y su duración. Explica qué se ha medido, qué se ha visto y qué solo puede juzgar el usuario de oído o a ojo. Actualiza el README del vídeo.
 7. **Cerrar con una lección.** Si en este vídeo algo falló y se arregló, escribe la lección en local con `assets/leccion.md` (`references/lecciones.md` dice dónde y cómo). Después pregunta si se quiere compartir. Con un sí explícito, ábrela como issue o PR con `gh`. Si no hay `gh`, da el enlace del formulario. Sin un sí, no se envía nada.
@@ -78,6 +81,10 @@ scripts/
   referencia.py       desglose de un vídeo de referencia: hojas cada N fotogramas, cortes, tempo y nivel
   fotogramas.py       fotogramas sueltos grandes de un vídeo, para ver tipografía y detalle
   anchos.py           ancho en px de un texto con la fuente real: ¿cabe en los 823 px de la zona segura?
+  pulso.py            mapa de la música en fotogramas: golpes, compases, energía de 0 a 1 y secciones (calma, subida, vacío, drop, groove)
+  capas.py            capas de un efecto con ffmpeg (sub, ataque, cola e inverso) para montar golpes compuestos
+  masterizar.py       compresor de bus, limitador y −14 LUFS / −1 dBTP sin volver a renderizar la imagen
+  sincronia.py        ¿la imagen sigue a la música? correlación movimiento-volumen, cortes en golpe y gráfica
 assets/sonidos/       receta.json: los 41 efectos por generar, 27 de interfaz y 14 de objetos y ambiente (volúmenes en references/sonido.md)
 assets/codigo/        la plantilla y sus piezas (ver LEEME.md)
   Plantilla.tsx       la composición completa sin voz: chat, marca, portátil, móviles, feed, giro con monedas, revisión, informe y formulario
@@ -86,6 +93,7 @@ assets/codigo/        la plantilla y sus piezas (ver LEEME.md)
   mundo3d.ts          portátil, móviles y monedas en three.js, con lienzos con margen
   timeline.json       duración y tramos de música de la plantilla; plan-musica.json, el plan para ElevenLabs
   sonido-inmersivo.tsx  extracto de la intro 3D: voz que aparta la música desde su primer sonido, efectos con desfase medido, aire que sigue a la cámara, ambiente cortado por el golpe y mezcla
+  pulso.ts            crearPulso(): energía, cámara lenta, latido, escalón por golpe y anticipación leídos del mapa de pulso.py; estela() para el desenfoque de movimiento
   recorte-movil.tsx   RecorteMovil: recorta a una pantalla DOM la silueta del móvil 3D que pasa por delante
   estilo.tsx          kit del estilo premium: Foto, Aura, LlaveCielo, Semitono, enfoque, degradado, rampa, Resalte, Pastilla y Planeta; carga Geist e Instrument Serif
   ui.tsx              kit de 24 elementos de interfaz replicados del mercado, cada uno función pura de su progreso, más vidrio, Icono, Sello y Logo
