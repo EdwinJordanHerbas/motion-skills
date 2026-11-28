@@ -23,13 +23,14 @@ export type DatosClip = {
   plantilla: Plantilla;
   titulo?: string;
   subtitulos: [number, number, string][]; // [desde, hasta, texto] en fotogramas del clip
+  fin?: number; // fotograma del clip en que el juego saca su propio rótulo: los subtítulos se retiran antes
 };
 
 export const CLIPS: DatosClip[] = [
-  {desde: 240, formato: 'centro', plantilla: 'placa', titulo: 'Cuando por fin sale la jugada', subtitulos: [[4, 44, 'Venga, venga…'], [46, 88, '¡Espera, que sale, que sale!'], [90, 140, '¡Por dentro! ¡Primero!'], [144, 180, '¡VAMOS!']]},
+  {desde: 240, formato: 'centro', plantilla: 'placa', titulo: 'Cuando por fin sale la jugada', fin: 144, subtitulos: [[4, 44, 'Venga, venga…'], [46, 88, '¡Espera, que sale, que sale!'], [90, 140, '¡Por dentro! ¡Primero!']]},
   {desde: 50, formato: 'original', plantilla: 'naranja', titulo: 'Por dentro y pasa', subtitulos: [[4, 40, 'Mira, mira…'], [42, 82, 'Por dentro… ¡y pasa!'], [86, 130, 'Uno menos.'], [134, 180, 'A por el siguiente.']]},
   {desde: 160, formato: 'centro', plantilla: 'limpia', titulo: 'Tercero con una vuelta', subtitulos: [[4, 50, 'Tercero, queda una vuelta.'], [54, 100, 'Aquí, aquí… ¡dentro!'], [104, 180, 'Segundo. Vamos.']]},
-  {desde: 220, formato: 'original', plantilla: 'sin', subtitulos: [[4, 56, 'Última vuelta, no la líes.'], [60, 106, 'Última curva…'], [110, 180, '¡PRIMEROOO!']]},
+  {desde: 220, formato: 'original', plantilla: 'sin', fin: 164, subtitulos: [[4, 56, 'Última vuelta, no la líes.'], [60, 106, 'Última curva…'], [110, 180, '¡PRIMEROOO!']]},
   {desde: 0, formato: 'original', plantilla: 'placa', titulo: 'Así se entra en la curva', subtitulos: [[4, 48, 'Mira cómo entra en la curva.'], [52, 94, 'Sin tocar el freno.'], [96, 150, '¡Y dentro!']]},
 ];
 
@@ -63,7 +64,8 @@ export const ClipFinal: React.FC<{n: number}> = ({n}) => {
   const juegoH = (W * 9) / 16; // 405
   const cubreW = (H * 16) / 9; // 2275,6
   const portada = f < 90 ? 1 : Math.max(0, 1 - (f - 90) / 12);
-  const sub = c.subtitulos.find(([a, b]) => f >= a && f < b);
+  // dos textos encima (el «¡Victoria!» del juego y el subtítulo) delatan que el clip es un montaje
+  const sub = f < (c.fin ?? Infinity) ? c.subtitulos.find(([a, b]) => f >= a && f < b) : undefined;
   return (
     <AbsoluteFill style={{background: TINTA, overflow: 'hidden'}}>
       <OffthreadVideo

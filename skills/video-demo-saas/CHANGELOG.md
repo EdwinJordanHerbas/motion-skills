@@ -1,14 +1,29 @@
 # Cambios de video-demo-saas
 
+## 0.6.1 · 28 nov 2026
+
+Dos vídeos más del mismo producto: «La historia» y «Producto». En «La historia» (13 s, vertical) se cuenta el problema y el resultado de quien lo usa, y la interfaz aparece solo lo justo. En «Producto» se usó la app real y salió un criterio nuevo.
+
+- **Primero la elegancia, después la fidelidad** (`solidez-visual.md`, «La interfaz de verdad, enseñada con elegancia»). La app real a pantalla completa, con su HTML y su CSS sin tocar, se vio fea, poco elegante y poco intuitiva. La interfaz real es materia prima: se enseña una pieza cada vez, grande y sola, sobre un solo fondo claro, con una idea por plano y los mismos objetos de un plano al siguiente.
+- **Cómo meter la app real** si es web o Electron:
+  - su HTML y su CSS dentro de la composición, con una función de estado idempotente por fotograma;
+  - sus animaciones CSS anuladas y movidas por fotograma;
+  - `zoom: 2` para que el texto salga nítido;
+  - el cursor apuntando a la posición medida del control en el fotograma anterior al clic.
+- **`references/solidez-visual.md`, «Enfoque historia»**: gancho con el contenido real a pantalla completa, el plano que se encoge hasta ser una miniatura dentro de las horas de directo, una píldora en lugar de una ventana y match cut de la miniatura al móvil.
+- **`assets/codigo/Historia.tsx`**: la composición entera, con el carril de miniaturas (desenfoque direccional con filtro SVG), la barra de tiempo con marcadores y el sonido en capas.
+- Reparto del render 3D sin GPU: gancho a resolución completa, clips a media y miniaturas a un cuarto.
+- `ClipFinal`: `fin` para retirar los subtítulos cuando el juego saca su propio rótulo.
+
 ## 0.6.0 · 28 nov 2026
 
 Solidez visual: el vídeo de prueba «Pulso» se veía «muy IA» por lo que había dentro (un juego dibujado con formas, una persona hecha de óvalos, tarjetas en lugar de móviles y una explosión de plantilla), no por cómo se movía. Probado en «Pulso v5» y «Pulso v6».
 
 - **`references/solidez-visual.md`**: las cuatro cosas que delatan un vídeo hecho por IA y su arreglo, criterios de fuentes (luz coherente, sombra de contacto, reflejos, peso, fidelidad) y una revisión de 6 preguntas.
 - **Juego renderizado en 3D** (`assets/codigo/partida/`): carrera determinista con el Racing Kit de Kenney (CC0) y HDRI de Poly Haven (CC0) vía `@pmndrs/assets`: pista en spline con asfalto, pianos y meta, coches con laca, sol bajo con sombras, niebla, cámara de persecución y HUD de juego. Sustituye al coche dibujado en SVG.
-- **Una sola fuente de imagen**: la partida se renderiza en 16:9 (el directo) y en 9:16; cada clip se renderiza aparte a MP4 (`ClipFinal`) y ese archivo es el que se ve en los móviles 2D y en el 3D.
+- **Una sola fuente de imagen**: la partida se renderiza en 16:9, como la grabación del directo; cada clip sale de ese archivo, se renderiza aparte a MP4 (`ClipFinal`) y ese MP4 es el que se ve en los móviles 2D y en el 3D.
 - **`Telefono.tsx` y `Telefono3D.tsx`**: el móvil en 2D con marco de titanio, bisel, isla y reflejo, y el mismo en 3D con canto extruido y cámaras; relevo invisible con una cámara de 1 unidad = 1 px. Incluye el arreglo de la textura de vídeo en 3D que salía blanca.
-- **La interfaz de verdad** (`solidez-visual.md`, «La interfaz de verdad, no una parecida»): en la v6 la ventana se copia del CSS de la maqueta real, en sus unidades y escalada entera, y sus estados son las escenas (En directo, Parar, Sacando clips). El cursor pulsa el botón real y el match cut sale del primer esqueleto de la rejilla. La v5 tenía una ventana inventada con densidad de app, y seguía viéndose falsa.
+- **La interfaz de verdad** (`solidez-visual.md`): en la v6 la ventana se copia del CSS de la maqueta real, en sus unidades y escalada entera, y sus estados son las escenas (En directo, Parar, Sacando clips). El cursor pulsa el botón real y el match cut sale del primer esqueleto de la rejilla. La v5 tenía una ventana inventada con densidad de app, y seguía viéndose falsa.
 - **Los clips, como los saca el producto** (`ClipFinal`): recorte vertical de la grabación 16:9, portada y banner con las plantillas del producto, subtítulos del plan anunciado y la marca de agua en su sitio. La partida lleva el logo del directo arriba a la derecha y el minimapa pasa abajo a la izquierda.
 - **`Destello.tsx` v2**: reflejo anamórfico de lente (raya fina, halo y dos fantasmas) en lugar del anillo de choque y las 46 chispas. Se quitan los destellos pequeños de cada compás.
 - Fuera la persona dibujada de la plantilla «cámara»: no se inventan personas.
