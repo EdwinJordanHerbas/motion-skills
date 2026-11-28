@@ -1,5 +1,20 @@
 # Cambios de video-demo-saas
 
+## 0.6.0 · 28 nov 2026
+
+Solidez visual: el vídeo de prueba «Pulso» se veía «muy IA» por lo que había dentro (un juego dibujado con formas, una persona hecha de óvalos, tarjetas en lugar de móviles y una explosión de plantilla), no por cómo se movía. Probado en «Pulso v5» y «Pulso v6».
+
+- **`references/solidez-visual.md`**: las cuatro cosas que delatan un vídeo hecho por IA y su arreglo, criterios de fuentes (luz coherente, sombra de contacto, reflejos, peso, fidelidad) y una revisión de 6 preguntas.
+- **Juego renderizado en 3D** (`assets/codigo/partida/`): carrera determinista con el Racing Kit de Kenney (CC0) y HDRI de Poly Haven (CC0) vía `@pmndrs/assets`: pista en spline con asfalto, pianos y meta, coches con laca, sol bajo con sombras, niebla, cámara de persecución y HUD de juego. Sustituye al coche dibujado en SVG.
+- **Una sola fuente de imagen**: la partida se renderiza en 16:9 (el directo) y en 9:16; cada clip se renderiza aparte a MP4 (`ClipFinal`) y ese archivo es el que se ve en los móviles 2D y en el 3D.
+- **`Telefono.tsx` y `Telefono3D.tsx`**: el móvil en 2D con marco de titanio, bisel, isla y reflejo, y el mismo en 3D con canto extruido y cámaras; relevo invisible con una cámara de 1 unidad = 1 px. Incluye el arreglo de la textura de vídeo en 3D que salía blanca.
+- **La interfaz de verdad** (`solidez-visual.md`, «La interfaz de verdad, no una parecida»): en la v6 la ventana se copia del CSS de la maqueta real, en sus unidades y escalada entera, y sus estados son las escenas (En directo, Parar, Sacando clips). El cursor pulsa el botón real y el match cut sale del primer esqueleto de la rejilla. La v5 tenía una ventana inventada con densidad de app, y seguía viéndose falsa.
+- **Los clips, como los saca el producto** (`ClipFinal`): recorte vertical de la grabación 16:9, portada y banner con las plantillas del producto, subtítulos del plan anunciado y la marca de agua en su sitio. La partida lleva el logo del directo arriba a la derecha y el minimapa pasa abajo a la izquierda.
+- **`Destello.tsx` v2**: reflejo anamórfico de lente (raya fina, halo y dos fantasmas) en lugar del anillo de choque y las 46 chispas. Se quitan los destellos pequeños de cada compás.
+- Fuera la persona dibujada de la plantilla «cámara»: no se inventan personas.
+- `scripts/sincronia.py` dice en qué fotogramas caen los saltos, para saber qué corte arreglar.
+
+
 ## 0.5.0 · 27 nov 2026
 
 Lo aprendido al medir por qué las transiciones no se sentían profesionales, y probado con «Pulso», un vídeo vertical de 13 s hecho con esta versión.

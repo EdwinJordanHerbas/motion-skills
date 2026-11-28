@@ -4,7 +4,7 @@ description: Método para hacer vídeos verticales de producto (1080×1920, 25-3
 license: Apache-2.0
 compatibility: Proyecto Remotion 4 con three.js, Node.js, uv (Python 3.10+) y ffmpeg. El sonido con ElevenLabs es opcional y necesita red y una clave propia. Solo se ha probado en Windows.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Vídeo demo SaaS vertical
@@ -30,6 +30,7 @@ Lee la referencia de cada paso solo cuando llegues a él:
 | **Ritmo y fluidez**: la imagen colgada de la música (calma en cámara lenta, vacío, drop con más elementos, cada elemento escuchando a su instrumento), golpes en capas, vídeos con transparencia y masterizado | `references/ritmo.md` |
 | **Recursos de calidad**: de la referencia (Pinterest, Dribbble) al recurso con licencia, su registro, el recorte y el montaje en capas con paralaje | `references/recursos.md` |
 | **Criterio profesional**: 18 reglas de estudio con su fuente (match cut en el punto más rápido, un solo color fuerte, movimiento antes de 1 s, empujones de cámara) y la lista de revisión antes de entregar | `references/criterio-profesional.md` |
+| **Solidez visual**: que no parezca IA. Contenido real o renderizado en 3D (juego con modelos CC0 y HDRI) en vez de dibujado, una sola fuente de imagen para el directo, los clips y el móvil, móvil 2D y 3D iguales con relevo invisible, la interfaz real copiada de su CSS con sus estados como escenas, los clips como los saca el producto y luz de lente en vez de explosión | `references/solidez-visual.md` |
 | Render, medidas, hojas de contacto y lista de fallos ya vistos | `references/revision.md` |
 | Cerrar con una lección y compartirla (opcional) | `references/lecciones.md` |
 
@@ -94,6 +95,10 @@ assets/codigo/        la plantilla y sus piezas (ver LEEME.md)
   timeline.json       duración y tramos de música de la plantilla; plan-musica.json, el plan para ElevenLabs
   sonido-inmersivo.tsx  extracto de la intro 3D: voz que aparta la música desde su primer sonido, efectos con desfase medido, aire que sigue a la cámara, ambiente cortado por el golpe y mezcla
   pulso.ts            crearPulso(): energía, cámara lenta, latido, escalón por golpe y anticipación leídos del mapa de pulso.py; estela() para el desenfoque de movimiento
+  Telefono.tsx        móvil 2D con marco de titanio, bisel, isla, botones y reflejo, medido desde la anchura de la pantalla
+  Telefono3D.tsx      el mismo móvil en 3D (canto extruido, cristal, cámaras) con el clip como textura de vídeo, para cuando gira
+  Destello.tsx        reflejo anamórfico de lente con alfa (sustituye a la explosión de plantilla)
+  partida/            carrera 3D determinista con modelos CC0 de Kenney: pista en spline, coches, HUD y clips verticales renderizados
   recorte-movil.tsx   RecorteMovil: recorta a una pantalla DOM la silueta del móvil 3D que pasa por delante
   estilo.tsx          kit del estilo premium: Foto, Aura, LlaveCielo, Semitono, enfoque, degradado, rampa, Resalte, Pastilla y Planeta; carga Geist e Instrument Serif
   ui.tsx              kit de 24 elementos de interfaz replicados del mercado, cada uno función pura de su progreso, más vidrio, Icono, Sello y Logo

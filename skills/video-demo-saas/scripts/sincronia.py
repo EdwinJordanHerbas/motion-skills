@@ -74,7 +74,7 @@ def main() -> None:
 
     print(f"tempo {float(np.atleast_1d(tempo)[0]):.0f} bpm, {len(golpes)} golpes")
     print(f"movimiento ↔ volumen (1 s): {corr:+.2f}   {'bien' if corr >= 0.5 else 'flojo' if corr >= 0.3 else 'la imagen va por su lado'}")
-    print(f"cortes en golpe (±1 fotograma): {en} de {len(saltos)}   distancias {dist}")
+    print(f"cortes en golpe (±1 fotograma): {en} de {len(saltos)}   distancias {dist}   en los fotogramas {saltos}")
     print(f"movimiento medio: 1.ª mitad {mov[:mitad].mean():.2f}, 2.ª mitad {mov[mitad:n].mean():.2f}")
 
     if a.grafica:
