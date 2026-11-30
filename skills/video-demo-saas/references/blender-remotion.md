@@ -66,6 +66,25 @@ Una persona haciendo ejercicio, una ilustración de personaje o una zapatilla no
 
 Límites: el objeto generado no gira de verdad (si tiene que girar, se modela); el color de fondo que devuelve el generador se parece al pedido pero no es idéntico, así que no se mezcla con un fondo de la composición en el mismo plano; y al publicar se marca como contenido hecho con IA.
 
+## Inmersión: lo que el ojo humano echa en falta
+
+Una réplica puede tener los mismos planos, cortes y textos y seguir pareciendo de otro nivel. Lo que el mantenedor señaló al comparar, y cómo se resuelve:
+
+| Lo que se nota | Qué hay que hacer |
+|---|---|
+| El objeto protagonista es una caja | Su forma de verdad (esquinas redondas, grosor, botones) y **todo su detalle interior**: fondo de pantalla, hora, cámara, aviso. Un móvil es su pantalla |
+| El papel no tiene «ejecución» | Textura de papel escrito de verdad (generada) y una malla que se enrolla por una esquina y se arruga con el tiempo (`hoja` y `curva_hoja` por fotograma) |
+| Todo está igual de nítido | **Foco con prioridades**: el sujeto del plano nítido y el resto desenfocado hacia los bordes, pero presente. En plano cenital la profundidad de campo no basta: se añade en Remotion un desenfoque de fondo con máscara radial |
+| Lo que sale de la pantalla se queda también en la pantalla | Dos texturas de pantalla, con y sin el elemento, y el cambio en el mismo fotograma en que la tarjeta 3D nace en esa posición y tamaño |
+| La acción no afecta a nada | **Efecto imán**: cuando algo estalla o sale, los objetos de alrededor se levantan, giran y se desplazan un poco hacia ello |
+| El aire está vacío | Polvo luminoso (discos grandes desenfocados sumados a la imagen), trama de puntos solo en las esquinas y, en planos blancos, mota blanca que cae en diagonal |
+| Los objetos de relleno están hechos por encima | Nada se minimiza: un lapicero es un vaso de malla con lápices de seis caras y punta, un clip tiene su forma de alambre, unas tijeras tienen hojas y ojos. Desenfocados, pero bien hechos |
+| El zoom es genérico | Rayas de velocidad solo en el borde del cuadro, con viñeta |
+| La transición es un fundido | Tiene carácter propio: una mancha con contorno, gotas y rayas de impacto |
+| El render sale más claro y más rosa que la referencia | Se compara un fotograma con el original **antes** del render entero y se corrige el etalonaje del plano (contraste 1,2, saturación 1,4, brillo 0,85) |
+
+Orden de trabajo para una segunda pasada: una captura grande del original por plano (no la tira pequeña), lista de lo que hay en ella objeto por objeto, y solo entonces modelar.
+
 ## Medidas que ya se saben
 
 | Qué | Medida |

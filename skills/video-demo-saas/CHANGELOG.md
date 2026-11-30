@@ -10,6 +10,7 @@ Las réplicas hechas con CSS 3D se veían dibujadas: sin textura, sin composici�
 - **Regla 15 «Los objetos protagonistas se renderizan, no se dibujan».**
 - **Segunda prueba el mismo día** (anuncio de una app con móvil 3D sobre fondos de color): `blender_plano.py` gana `movil`, `cambia`, `carta`, `redondo` y `mat_tex`, y la referencia, la sección «Vídeo plano con un móvil 3D»: todo con transparencia, cámara fija, texturas solo con emisión y acabado limpio.
 - **Imágenes generadas** para lo que no se modela (personas, ilustraciones, objetos): sección nueva en `blender-remotion.md` con la comprobación de coste, la lista en un solo mensaje, el fondo con el color exacto de la composición y dónde entra cada imagen.
+- **Inmersión** (segunda pasada de la primera réplica, con la lista de fallos del mantenedor): tabla nueva en `blender-remotion.md` con el detalle del objeto protagonista, el papel que se arruga, el foco con prioridades, lo que nace de la pantalla, el efecto imán, el polvo luminoso y los objetos de relleno bien hechos.
 
 ## 0.7.0 · 29 nov 2026
 
