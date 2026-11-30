@@ -1,5 +1,27 @@
 # Cambios de video-demo-saas
 
+## 0.8.0 · 29 nov 2026
+
+Las réplicas hechas con CSS 3D se veían dibujadas: sin textura, sin composición y con fondos que eran manchas. Se rehízo un motion graphic 3D entero con Blender manejado por scripts y compuesto en Remotion, y después una réplica plano a plano comparada con el original.
+
+- **`references/blender-remotion.md`** (nuevo): qué hace Blender y qué hace Remotion, los siete pasos, las medidas de luz, desenfoque y cristal, los tiempos de render y los fallos ya vistos.
+- **`scripts/blender_plano.py`** (nuevo): utilidades (materiales, cajas con bisel, texto, curvas, luces, cámara que mira y enfoca, portátil, cursor) y un plano de ejemplo. Una imagen por fotograma, con las mismas curvas que en Remotion.
+- **`assets/codigo/PlanoBlender.tsx`** (nuevo): `Plano`, `Capa`, `Grano`, `Polvo`, `Trama` y `Bandas`, el acabado que une los planos.
+- **Regla 15 «Los objetos protagonistas se renderizan, no se dibujan».**
+- **Segunda prueba el mismo día** (anuncio de una app con móvil 3D sobre fondos de color): `blender_plano.py` gana `movil`, `cambia`, `carta`, `redondo` y `mat_tex`, y la referencia, la sección «Vídeo plano con un móvil 3D»: todo con transparencia, cámara fija, texturas solo con emisión y acabado limpio.
+- **Imágenes generadas** para lo que no se modela (personas, ilustraciones, objetos): sección nueva en `blender-remotion.md` con la comprobación de coste, la lista en un solo mensaje, el fondo con el color exacto de la composición y dónde entra cada imagen.
+- **Inmersión** (segunda pasada de la primera réplica, con la lista de fallos del mantenedor): tabla nueva en `blender-remotion.md` con el detalle del objeto protagonista, el papel que se arruga, el foco con prioridades, lo que nace de la pantalla, el efecto imán, el polvo luminoso y los objetos de relleno bien hechos.
+
+## 0.7.0 · 29 nov 2026
+
+Los motion graphics de Clipemos se sentían «cada dos por tres, pum»: cosas que aparecían sin causa, transiciones pobres y curvas blandas. Se analizaron fotograma a fotograma cuatro motion graphics profesionales de producto, se midieron sus curvas y se rehicieron sus movimientos con formas neutras.
+
+- **`references/cadenas-de-forma.md`** (nuevo): seis técnicas medidas. Hilo guía con cámara que se posa antes que el punto, máscara que crece en dos tiempos (expo-out 18 f, pausa, ease-in 5 f a pantalla), cadena barra → píldora → círculo → check → confeti → tarjeta → carrusel → interfaz en 3D, paleta por cortinilla, muro → niebla → icono → marco y un solo corte seco en el clímax.
+- **Regla 13 «Nada aparece sin causa»**: la cadena «nace de → se convierte en → muere en» de cada objeto antes de animar; entradas a máxima velocidad desde el primer fotograma.
+- **`scripts/curva.py`** (nuevo): área, luminancia y movimiento por fotograma de una referencia, para saber dónde cae el pico de velocidad y elegir la curva.
+- **`assets/codigo/Estudios.tsx`** (nuevo): los cuatro estudios en una composición de 16 s.
+- Entran en el repo `references/movimiento-medido.md` y `references/cierre-logo.md`, que solo estaban en la copia instalada.
+
 ## 0.6.1 · 28 nov 2026
 
 Dos vídeos más del mismo producto: «La historia» y «Producto». En «La historia» (13 s, vertical) se cuenta el problema y el resultado de quien lo usa, y la interfaz aparece solo lo justo. En «Producto» se usó la app real y salió un criterio nuevo.

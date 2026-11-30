@@ -4,7 +4,7 @@ description: Método para hacer vídeos verticales de producto (1080×1920, 25-3
 license: Apache-2.0
 compatibility: Proyecto Remotion 4 con three.js, Node.js, uv (Python 3.10+) y ffmpeg. El sonido con ElevenLabs es opcional y necesita red y una clave propia. Solo se ha probado en Windows.
 metadata:
-  version: "0.6.1"
+  version: "0.8.0"
 ---
 
 # Vídeo demo SaaS vertical
@@ -31,6 +31,9 @@ Lee la referencia de cada paso solo cuando llegues a él:
 | **Recursos de calidad**: de la referencia (Pinterest, Dribbble) al recurso con licencia, su registro, el recorte y el montaje en capas con paralaje | `references/recursos.md` |
 | **Criterio profesional**: 18 reglas de estudio con su fuente (match cut en el punto más rápido, un solo color fuerte, movimiento antes de 1 s, empujones de cámara) y la lista de revisión antes de entregar | `references/criterio-profesional.md` |
 | **Solidez visual**: que no parezca IA. Contenido real o renderizado en 3D (juego con modelos CC0 y HDRI) en vez de dibujado, una sola fuente de imagen para el directo, los clips y el móvil, móvil 2D y 3D iguales con relevo invisible, la interfaz real enseñada con elegancia (una pieza cada vez, grande y sola) y con sus estados como escenas, los clips como los saca el producto, el enfoque «historia» y luz de lente en vez de explosión | `references/solidez-visual.md` |
+| **Cadenas de forma** (motion graphic de estudio): hilo guía con cámara que lo sigue, máscara que crece en dos tiempos, barra → check → tarjeta → carrusel → interfaz, paleta por cortinilla, muro → niebla → icono → marco, y cómo medir la curva de una referencia | `references/cadenas-de-forma.md` |
+| **Blender + Remotion**: objetos, luz y cámara renderizados en Blender con scripts y compuestos en Remotion; reparto de tareas, los siete pasos, el móvil 3D sobre fondos de color, imágenes generadas para personas y objetos, medidas de luz y desenfoque y fallos ya vistos | `references/blender-remotion.md` |
+| **Movimiento medido**: curvas y tiempos de 22 animaciones de interfaz copiadas fotograma a fotograma | `references/movimiento-medido.md` |
 | Render, medidas, hojas de contacto y lista de fallos ya vistos | `references/revision.md` |
 | Cerrar con una lección y compartirla (opcional) | `references/lecciones.md` |
 
@@ -48,7 +51,9 @@ Lee la referencia de cada paso solo cuando llegues a él:
 10. **Un foco cada vez y el ojo guiado.** Nadie puede leer un rótulo arriba y mirar a la vez una animación abajo. El rótulo entra cuando su escena está quieta, va pegado a su objeto (dentro de la cámara, en un sitio distinto en cada escena) y la escena actúa cuando ya se ha leído. Lo nuevo nace donde ya está la mirada o lo trae algo en movimiento. Lee `references/atencion-ojo.md` antes del guion.
 11. **Sin logotipos ajenos.** Para que se reconozcan las redes o el correo, usa el nombre en texto plano e iconos universales, no logotipos de marcas: suelen pedir permiso o prohibir que parezca un respaldo.
 12. **Centrado en lo que se ve.** En el móvil, la red tapa la parte de arriba, la de abajo (el nombre, el texto de la publicación y el botón) y la columna de botones de la derecha. Todo lo que se lee va en la zona segura, **x 65-888, y 288-1248** (Meta y YouTube juntas), y la cámara se ancla en su centro, no en el del cuadro. Compruébalo con `scripts/zonas.py` antes de entregar. Las cifras y las fuentes están en `references/atencion-ojo.md`.
-13. **Nada sale sin un sí.** La lección del último paso se guarda en local. Solo se comparte si el usuario dice que sí de forma explícita, después de ver exactamente lo que se va a enviar.
+13. **Nada aparece sin causa.** Antes de animar, escribe una línea por objeto: «nace de → se convierte en → muere en». Si algo no tiene «nace de», no entra. Las entradas arrancan a máxima velocidad (expo-out, `bezier(0.16, 1, 0.3, 1)`), los saltos a pantalla aceleran hacia el corte y la paleta cambia con una forma, no con un fundido. Un solo corte seco por vídeo, en el clímax (`references/cadenas-de-forma.md`).
+14. **Nada sale sin un sí.** La lección del último paso se guarda en local. Solo se comparte si el usuario dice que sí de forma explícita, después de ver exactamente lo que se va a enviar.
+15. **Los objetos protagonistas se renderizan, no se dibujan.** Un dispositivo, un botón con grosor o cualquier objeto que tenga que parecer real sale de un render 3D con materiales, luz y desenfoque (Blender por scripts, o three.js con modelos y HDRI), y se compone en Remotion con el mismo acabado en todos los planos. Con CSS solo van el texto, la interfaz plana y las transiciones (`references/blender-remotion.md`).
 
 ## Flujo
 
@@ -64,6 +69,7 @@ Lee la referencia de cada paso solo cuando llegues a él:
 
 ```
 scripts/
+  blender_plano.py    planos 3D con Blender sin abrirlo: una imagen por fotograma para componer en Remotion
   elevenlabs.py       voz con tiempos por palabra, efectos y música; caché para no pagar dos veces
   paquete_efectos.py  genera, criba y deja listos los efectos de la receta con tu clave
   nivelar_musica.py   curva de volumen de la música por fotogramas, para que nunca suene a silencio
