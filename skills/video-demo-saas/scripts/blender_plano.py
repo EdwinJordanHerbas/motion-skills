@@ -255,6 +255,32 @@ def carta(tex, ancho, r=None, emis=0.95):
     c = redondo(tex, ancho, alto, r if r is not None else alto * 0.17, 0, mat_tex(tex, img, 1.0, 0.3), uv=True)
     return c, alto
 
+# ------------------------------------------------------------------ papel que se enrolla y se arruga
+def hoja(nombre, w, h, m, n=36):
+    """Hoja con UV y vértices en rejilla, para curvarla y arrugarla fotograma a fotograma. Devuelve (objeto, posiciones base)."""
+    me = bpy.data.meshes.new(nombre); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=n, y_segments=n, size=0.5)
+    uv = bm.loops.layers.uv.new()
+    for fa in bm.faces:
+        for l in fa.loops: l[uv].uv = (l.vert.co.x + 0.5, l.vert.co.y + 0.5)
+    for v in bm.verts: v.co.x *= w; v.co.y *= h
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    o = obj(nombre, me, m); so = o.modifiers.new('s', 'SOLIDIFY'); so.thickness = 0.008
+    return o, [v.co.copy() for v in me.vertices]
+
+def curva_hoja(o, base, esquina, radio, arruga=0.0, fase=0.0):
+    """Enrolla la esquina inferior izquierda (lo que queda más allá de la línea «esquina») y arruga el resto."""
+    n = Vector((-0.62, -0.78, 0)); me = o.data
+    for v, p in zip(me.vertices, base):
+        d = p.x * n.x + p.y * n.y - esquina
+        z = arruga * (math.sin(3.1 * p.x + 1.3 * p.y + fase) + math.sin(5.7 * p.y - 2.2 * p.x + fase * 1.7) + 0.6 * math.sin(9.0 * p.x + 7.0 * p.y)) * 0.4
+        if d > 0:
+            th = min(d / radio, 2.9)
+            q = p - n * d + n * (radio * math.sin(th)); v.co = (q.x, q.y, radio * (1 - math.cos(th)) + z * 0.3 + 0.01 + arruga * 1.05)
+        else:
+            v.co = (p.x, p.y, z + 0.01 + arruga * 1.05)
+    me.update()
+
 # ------------------------------------------------------------------ plano de ejemplo: botón de cristal
 def boton():
     """Botón de cristal sobre un portátil; entra el cursor y lo pulsa. 70 fotogramas."""
