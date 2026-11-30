@@ -1,5 +1,7 @@
 # Sonido: paquete de efectos, música, mezcla y silencios
 
+> Para que la imagen siga a la música (calma, vacío y drop), los golpes en capas y el masterizado final, lee también `references/ritmo.md`.
+
 ## De dónde sale cada sonido
 
 No se ha descargado nada de bibliotecas: **todo está generado con ElevenLabs** desde una cuenta de pago, y guardado en caché para no pagar dos veces.

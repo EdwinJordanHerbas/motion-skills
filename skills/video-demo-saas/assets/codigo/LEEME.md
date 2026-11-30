@@ -65,6 +65,7 @@ La plantilla no tiene voz. La música y los efectos se activan en `ajustes.sonid
 | `encuadre_portatil.py` | Simula la entrada del portátil y comprueba que cabe en el encuadre | numpy (`uv run`) |
 | `recorte-movil.tsx` | `RecorteMovil`: recorta a una pantalla DOM la silueta del móvil 3D que pasa por delante. Envuelve la pantalla (`Mapped`) dentro de la misma `Camara` | `mundo3d.ts` (`aPantalla`, `matriz`, `MOVIL`), `three` |
 | `sonido-inmersivo.tsx` | Extracto de la intro 3D de NeumorStudio, para leer y adaptar (no compila suelto): voz que aparta la música desde su primer sonido, efectos con desfase medido y en capas, aire que sigue a la cámara, ambiente cortado por el golpe, mezcla y guarda del golpe final. Ver `references/sonido.md`, «Sonido inmersivo» | las constantes del guion y la cámara de tu composición |
+| `pulso.ts` | `crearPulso()` lee el mapa de `scripts/pulso.py` y da funciones puras del fotograma: `energia`, `tiempo` (cámara lenta en la calma), `velocidad`, `latido`, `escalon`, `antes`, `golpeCerca` y `seccion`; más `estela()` (desenfoque de movimiento por muestras) y `cuantos()` (elementos según la energía). Ver `references/ritmo.md` | el JSON de `pulso.py` (`resolveJsonModule` en `tsconfig.json`) |
 
 ## Si cambias la historia
 
@@ -72,3 +73,13 @@ La plantilla no tiene voz. La música y los efectos se activan en `ajustes.sonid
 - La cámara (`CAM`), los fondos (`CAPAS`), los golpes de cámara (`KICKS`) y los efectos (`CUES`) cuelgan de esas constantes.
 - Las posiciones de los rótulos están en `Rotulos`, al final del archivo, y todas caen dentro de la zona segura. Si mueves uno, compruébalo con `zonas: true` y con `scripts/zonas.py`.
 - Lee `references/estructura.md` antes de cambiar los actos y `references/atencion-ojo.md` antes de mover rótulos.
+
+## Kits de estilo premium y de elementos UI
+
+Para presentaciones, intros, anuncios propios y vídeos que enseñan interfaces. No forman parte de la plantilla: se copian aparte, por ejemplo a `src/<proyecto>/`.
+
+| Archivo | Qué es | Depende de |
+|---|---|---|
+| `estilo.tsx` | Kit del estilo de `references/estilo-premium.md`: `Foto` (a sangre, foco, escala, desenfoque, llave), `Aura` (fondo pastel de nubes desenfocadas), `LlaveCielo` (nubes sin el azul), `radioRevela` y `Semitono` (transiciones), `enfoque` (entrada con foco), `degradado` y `rampa` (palabra en azul → violeta con brillo), `Resalte` (caja azul detrás de una palabra), `Pastilla` (rótulo de cristal) y `Planeta` (arco azul del cierre). Carga Geist e Instrument Serif Italic | `remotion` y `@remotion/fonts`. Las fuentes van en `public/fonts/`: `Geist-variable.woff2` ([vercel/geist-font](https://github.com/vercel/geist-font)) e `InstrumentSerif-Italic.ttf` ([google/fonts](https://github.com/google/fonts/tree/main/ofl/instrumentserif)), las dos con licencia OFL. Las fotos, en `public/<proyecto>/fondos/` |
+| `ui.tsx` | Kit de elementos UI de `references/elementos-ui.md`. Controles: `Interruptor`, `Deslizador`, `DeslizadorGrueso`, `Segmentado`, `BotonEstado`, `Franjas`, `Casilla`. Entrada: `Paleta` y `Codigo`. Superposiciones: `Notificacion`, `Pila` e `Isla`. Navegación: `BarraPestanas`. Datos: `Contador` (odómetro), `Barras`, `Linea`, `Anillos`, `Calendario` y `Avatares`. Efectos: `BordeHaz`, `brilloTexto` y `Confeti`. Guías: `Toque` y `Marco`. Base: `vidrio`, `Icono`, `Insignia`, `Sello` y `Logo` (cámbialo por el tuyo). Cada componente es una función pura de su progreso | `remotion`; `estilo.tsx` (fuentes) |
+| `Interfaces.tsx` | Vídeo de ejemplo del kit, «Interfaces que se sienten» (23 s): cinco negocios con su foto y su color, guion por golpes de música, toque conductor, marcos con el nombre, revelados desde lo que se toca y cierre en bento que se inclina como un suelo. Acepta `cuadro` (el fotograma que pinta) y `sinSonido`, para meterlo dentro de otro vídeo (en un móvil) y decidir desde fuera qué fotograma enseña. Para leer y adaptar: las fotos, la música y los efectos los pones tú | `ui.tsx`, `estilo.tsx`; fotos en `public/ui/fondos/` (los ids de Unsplash van en el código), música en `public/ui/musica.wav` (golpe en f600) y efectos de la receta en `public/ui/sfx/` |
