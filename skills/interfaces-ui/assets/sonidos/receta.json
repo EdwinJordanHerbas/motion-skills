@@ -1,0 +1,146 @@
+{
+  "nota": "Los 22 efectos que usa el vídeo de ejemplo «Interfaces que se sienten» (Interfaces.tsx), sacados de la receta base de motion-direccion. Se generan con scripts/paquete_efectos.py y tu propia clave de ElevenLabs.",
+  "modelo": "eleven_text_to_sound_v3",
+  "efectos": {
+    "ui-click": {
+      "prompt": "Soft modern mouse click on a trackpad, short clean interface click, no reverb, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.7,
+      "familia": "tick"
+    },
+    "slice": {
+      "prompt": "Fast crisp digital slice swish, a clean blade cutting through air, short and bright, no metallic ring, one-shot",
+      "segundos": 0.6,
+      "influencia": 0.5,
+      "familia": "air"
+    },
+    "card-in": {
+      "prompt": "Short soft airy whoosh of a card sliding in, modern app interface transition, gentle, no low rumble, one-shot",
+      "segundos": 0.8,
+      "influencia": 0.45,
+      "familia": "air"
+    },
+    "zoom": {
+      "prompt": "Smooth airy camera zoom-in whoosh, modern motion graphics transition, clean, no low rumble, one-shot",
+      "segundos": 1.0,
+      "influencia": 0.45,
+      "familia": "air"
+    },
+    "pop": {
+      "prompt": "Tiny soft bubbly interface pop, short and gentle, clean, one-shot",
+      "segundos": 0.4,
+      "influencia": 0.6,
+      "familia": "tick"
+    },
+    "success": {
+      "prompt": "Soft pleasant two-note interface confirmation chime, warm and short, clean, no reverb tail, one-shot",
+      "segundos": 0.8,
+      "influencia": 0.6,
+      "familia": "tick"
+    },
+    "sello": {
+      "prompt": "Firm soft rubber stamp pressed on paper on a desk, short and clean, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.6,
+      "familia": "tick"
+    },
+    "publicado": {
+      "prompt": "Soft short friendly phone notification blip, modern app, clean, no reverb tail, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.6,
+      "familia": "tick"
+    },
+    "soltar": {
+      "prompt": "Soft muffled thump of a file dropped into an app upload area, short clean interface sound, gentle, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.6,
+      "familia": "tick"
+    },
+    "transicion": {
+      "prompt": "Smooth wide airy whoosh for a scene transition in a modern product video, clean, soft attack, no low rumble, one-shot",
+      "segundos": 1.0,
+      "influencia": 0.5,
+      "familia": "air"
+    },
+    "logo-hit": {
+      "prompt": "Deep soft cinematic impact with a short warm tail, modern logo reveal hit, clean, not boomy, one-shot",
+      "segundos": 1.2,
+      "influencia": 0.5,
+      "familia": "hit"
+    },
+    "magia": {
+      "prompt": "Magical sparkle shimmer, a quick bright twinkle of tiny bells and glitter over a soft airy whoosh, clean, short, one-shot",
+      "segundos": 0.9,
+      "influencia": 0.5,
+      "familia": "air",
+      "max_agudos": 0.75
+    },
+    "giro": {
+      "prompt": "Fast swirling whoosh of a phone flipping in the air, quick spin swish, clean modern motion graphics, no low rumble, one-shot",
+      "segundos": 0.8,
+      "influencia": 0.5,
+      "familia": "air"
+    },
+    "aire": {
+      "prompt": "Continuous soft airy wind movement, like a smooth camera gliding through open space, gentle steady whoosh texture, no tones, no rumble, seamless loop",
+      "segundos": 5,
+      "influencia": 0.45,
+      "familia": "bed",
+      "bucle": true,
+      "alargar_s": 40
+    },
+    "golpe": {
+      "prompt": "Punchy deep cinematic impact thump with a short tight tail, modern motion graphics hit, warm low body, not distorted, one-shot",
+      "segundos": 1.0,
+      "influencia": 0.5,
+      "familia": "hit",
+      "max_graves": 0.6
+    },
+    "toque": {
+      "prompt": "A small ceramic marble gently tapping a smartphone glass screen, single soft glassy tick, close, dry, no reverb, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.6,
+      "familia": "tick"
+    },
+    "rodar": {
+      "prompt": "A heavy ceramic marble rolling quickly across a smooth porcelain table, continuous smooth rolling with a slight clatter, close, no reverb",
+      "segundos": 1.5,
+      "influencia": 0.5,
+      "familia": "air",
+      "max_graves": 0.5
+    },
+    "contador": {
+      "prompt": "Fast digital counter numbers rolling up, rapid soft clicking ticks accelerating then stopping, modern finance app, clean, no music",
+      "segundos": 1.0,
+      "influencia": 0.5,
+      "familia": "swell",
+      "max_agudos": 0.6
+    },
+    "tinta": {
+      "prompt": "Thick dark ink wave sweeping across the whole screen, deep smooth swoosh with a soft liquid swell, cinematic transition, no splash, no rumble",
+      "segundos": 1.2,
+      "influencia": 0.5,
+      "familia": "air"
+    },
+    "deslizar": {
+      "prompt": "Papers and a notebook quickly swept off a smooth table, short sliding whoosh with paper rustle, clean, no rumble",
+      "segundos": 0.8,
+      "influencia": 0.5,
+      "familia": "air"
+    },
+    "boton": {
+      "prompt": "Satisfying chunky tactile button press, deep soft click with a tiny thump, modern app interface, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.6,
+      "familia": "tick",
+      "max_graves": 0.4
+    },
+    "vibra": {
+      "prompt": "Short smartphone vibration buzz on a wooden table, two quick soft buzzes, close, dry, no ringtone, no music, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.6,
+      "familia": "tick",
+      "max_graves": 0.5
+    }
+  }
+}

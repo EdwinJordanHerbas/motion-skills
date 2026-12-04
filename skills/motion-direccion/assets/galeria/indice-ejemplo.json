@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "nota": "Ejemplo de índice. La galería de verdad vive fuera del repositorio (MOTION_GALERIA) y la escribe scripts/galeria.py.",
+  "recursos": [
+    {
+      "id": "frenazo-cinta",
+      "tipo": "efecto",
+      "archivo": "sonidos/efectos/frenazo-cinta.wav",
+      "etiquetas": ["frenazo", "cinta", "transicion", "gancho"],
+      "descripcion": "la cinta se frena y se para; corta el gancho antes del drop",
+      "origen": "elevenlabs",
+      "licencia": "ElevenLabs, plan de pago (uso comercial)",
+      "prompt": "tape stop, analog reel slowing down to a halt, warm, 1.5 seconds",
+      "duracion_s": 1.5,
+      "huella": "0000000000000000000000000000000000000000",
+      "alta": "2026-11-29",
+      "usos": ["historia-perdida-alivio"]
+    },
+    {
+      "id": "pista-asfalto-hdri",
+      "tipo": "hdri",
+      "archivo": "hdri/pista-asfalto.hdr",
+      "etiquetas": ["exterior", "sol bajo", "asfalto"],
+      "descripcion": "cielo de tarde para escenas de carretera",
+      "origen": "poly haven",
+      "licencia": "CC0 (https://polyhaven.com/license)",
+      "prompt": "",
+      "duracion_s": null,
+      "huella": "0000000000000000000000000000000000000001",
+      "alta": "2026-11-28",
+      "usos": ["carrera-3d"]
+    }
+  ]
+}

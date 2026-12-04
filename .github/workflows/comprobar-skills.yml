@@ -1,0 +1,21 @@
+# Comprueba en cada PR y en cada push a main que la colección sigue ordenada:
+# enlaces entre archivos, archivos repetidos entre skills, versiones y tamaño de cada SKILL.md.
+name: Comprobar skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python herramientas/comprobar.py

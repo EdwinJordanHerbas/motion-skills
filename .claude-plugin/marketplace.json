@@ -1,26 +1,102 @@
 {
   "name": "edwinjordanherbas",
-  "description": "Skills de motion graphics de Edwin Jordan Herbas: vídeos verticales de producto con Remotion y three.js, para tu IA.",
+  "description": "Skills de motion graphics de Edwin Jordan Herbas para tu IA: dirección de vídeo, 3D con Blender e interfaces animadas, con Remotion.",
   "owner": {
     "name": "Edwin Jordan Herbas"
   },
   "plugins": [
     {
-      "name": "video-demo-saas",
+      "name": "motion-direccion",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/video-demo-saas"],
-      "description": "Plantilla y método para hacer vídeos demo verticales de un SaaS con Remotion y three.js: dispositivos 3D con la interfaz real, rótulos legibles sin sonido, efectos y música de ElevenLabs sin silencios y revisiones medidas.",
-      "version": "0.8.0",
+      "skills": [
+        "./skills/motion-direccion"
+      ],
+      "description": "Método para dirigir motion graphics profesionales con Remotion: gancho y guion, criterio visual, ritmo colgado de la música, sonido, voz, revisión medida, formatos (reel, horizontal, bucle de escaparate, réplica) y una galería propia de recursos que se recicla.",
+      "version": "0.9.0",
       "author": {
         "name": "Edwin Jordan Herbas"
       },
-      "homepage": "https://github.com/EdwinJordanHerbas/motion-skills/tree/main/skills/video-demo-saas",
+      "homepage": "https://github.com/EdwinJordanHerbas/motion-skills/tree/main/skills/motion-direccion",
       "repository": "https://github.com/EdwinJordanHerbas/motion-skills",
       "license": "Apache-2.0",
-      "keywords": ["remotion", "threejs", "video", "saas", "plantilla", "elevenlabs", "español"],
+      "keywords": [
+        "remotion",
+        "motion-graphics",
+        "video",
+        "elevenlabs",
+        "español"
+      ],
       "category": "video",
-      "tags": ["remotion", "threejs", "video", "elevenlabs", "español"]
+      "tags": [
+        "remotion",
+        "motion-graphics",
+        "video",
+        "elevenlabs",
+        "español"
+      ]
+    },
+    {
+      "name": "motion-3d",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/motion-3d"
+      ],
+      "description": "Objetos, escenarios, luz y cámara renderizados en Blender con scripts y compuestos en Remotion, más dispositivos y móviles en three.js. Se usa junto a motion-direccion.",
+      "version": "0.9.0",
+      "author": {
+        "name": "Edwin Jordan Herbas"
+      },
+      "homepage": "https://github.com/EdwinJordanHerbas/motion-skills/tree/main/skills/motion-3d",
+      "repository": "https://github.com/EdwinJordanHerbas/motion-skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "blender",
+        "remotion",
+        "threejs",
+        "3d",
+        "español"
+      ],
+      "category": "video",
+      "tags": [
+        "blender",
+        "remotion",
+        "threejs",
+        "3d",
+        "español"
+      ]
+    },
+    {
+      "name": "interfaces-ui",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/interfaces-ui"
+      ],
+      "description": "Kit de 24 elementos de interfaz animados en Remotion y método para vídeos de interfaces que se sienten: cristal sobre fotos reales, un toque que conduce la historia, cifras de movimiento medidas y sonido de cristal líquido. Se usa junto a motion-direccion.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Edwin Jordan Herbas"
+      },
+      "homepage": "https://github.com/EdwinJordanHerbas/motion-skills/tree/main/skills/interfaces-ui",
+      "repository": "https://github.com/EdwinJordanHerbas/motion-skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "remotion",
+        "ui",
+        "interfaces",
+        "liquid-glass",
+        "español"
+      ],
+      "category": "video",
+      "tags": [
+        "remotion",
+        "ui",
+        "interfaces",
+        "liquid-glass",
+        "español"
+      ]
     }
   ]
 }

@@ -1,0 +1,121 @@
+{
+  "nota": "Tanda «liquid glass» (23 nov 2026): interacciones de cristal líquido para interfaces translúcidas que se deforman, se funden y refractan la luz. Todo suena a vidrio liquido: toques secos de cristal grueso, gotas, burbujas que se estiran y se recogen, láminas que se deslizan y brillos cortos. Prefijo lg- para convivir con el paquete base en la misma carpeta sfx. Genérala con scripts/paquete_efectos.py y tu clave; no se distribuye el audio.",
+  "modelo": "eleven_text_to_sound_v3",
+  "efectos": {
+    "lg-toque": {
+      "prompt": "A fingertip tapping a thick smooth glass button, single soft muted glassy tick, close, dry, no ring, no reverb, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.65,
+      "familia": "tick"
+    },
+    "lg-gota": {
+      "prompt": "A single small water droplet falling into a glass of water, round soft liquid bloop pop, clean and close, no splash, no reverb, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.6,
+      "familia": "tick"
+    },
+    "lg-abre": {
+      "prompt": "A soft liquid glass bubble inflating and stretching open, gentle elastic wet gloop with a faint crystalline shimmer, modern interface, short, no reverb, no rumble",
+      "segundos": 0.7,
+      "influencia": 0.5,
+      "familia": "air",
+      "max_agudos": 0.6
+    },
+    "lg-cierra": {
+      "prompt": "A soft liquid glass bubble collapsing and being sucked back in, quick gentle reversed gloop with a faint crystalline shimmer, modern interface, short, no reverb",
+      "segundos": 0.6,
+      "influencia": 0.5,
+      "familia": "air",
+      "max_agudos": 0.6
+    },
+    "lg-fusion": {
+      "prompt": "Two soft drops of thick clear liquid merging into one, smooth viscous wet gloop, gentle and close, no splash, no reverb, one-shot",
+      "segundos": 0.6,
+      "influencia": 0.55,
+      "familia": "air"
+    },
+    "lg-lamina": {
+      "prompt": "A thin pane of frosted glass sliding smoothly over a glass surface, soft airy glide with a delicate crystalline shimmer, clean, no screech, no rumble",
+      "segundos": 0.8,
+      "influencia": 0.5,
+      "familia": "air",
+      "max_agudos": 0.6
+    },
+    "lg-barrido": {
+      "prompt": "Smooth wide airy whoosh with a soft glassy shimmer tail, like light refracting through clear glass, modern product video transition, clean, no low rumble, no bells",
+      "segundos": 1.0,
+      "influencia": 0.45,
+      "familia": "air",
+      "max_agudos": 0.6
+    },
+    "lg-lente": {
+      "prompt": "Soft rising glassy swell, like a glass lens bending light into focus, warm airy tone with a gentle shimmer, short, ending cleanly, no rumble",
+      "segundos": 1.0,
+      "influencia": 0.5,
+      "familia": "swell",
+      "max_agudos": 0.6
+    },
+    "lg-interruptor": {
+      "prompt": "Soft rounded toggle switch flicked on a glass phone screen, muted mid-range glassy thock, smooth and satisfying, close, dry, no high-pitched ring, no reverb, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.6,
+      "familia": "tick"
+    },
+    "lg-ok": {
+      "prompt": "Two clear soft crystal glass chime notes rising, pure glass tones like a wet finger on a wine glass rim but short, warm, modern interface confirmation, no long reverb tail",
+      "segundos": 0.9,
+      "influencia": 0.55,
+      "familia": "hit",
+      "max_agudos": 0.6
+    },
+    "lg-error": {
+      "prompt": "Two soft muted knocks on thick glass descending, dull gentle glassy tone, calm interface error notice, short, dry, no ring, one-shot",
+      "segundos": 0.6,
+      "influencia": 0.6,
+      "familia": "tick"
+    },
+    "lg-aviso": {
+      "prompt": "A fingertip gently flicking a crystal glass, single clean soft bright ping, modern phone notification, short, no long ring, one-shot",
+      "segundos": 0.7,
+      "influencia": 0.55,
+      "familia": "hit",
+      "max_agudos": 0.65
+    },
+    "lg-deslizar": {
+      "prompt": "Quick soft swipe of a finger across a smooth glass touchscreen, light airy swish with a faint wet glide, close, clean, no squeak, one-shot",
+      "segundos": 0.5,
+      "influencia": 0.55,
+      "familia": "air"
+    },
+    "lg-elastico": {
+      "prompt": "Soft elastic stretch and spring-back of a gel surface, gentle rubbery wobble settling quickly, subtle and modern interface, short, not cartoonish, no reverb",
+      "segundos": 0.6,
+      "influencia": 0.5,
+      "familia": "air"
+    },
+    "lg-brillo": {
+      "prompt": "A single soft glint of light sweeping across polished glass, delicate airy crystalline shimmer, very short and subtle, no bells, no glitter, no whoosh",
+      "segundos": 0.6,
+      "influencia": 0.5,
+      "familia": "air",
+      "max_agudos": 0.75
+    },
+    "lg-golpe": {
+      "prompt": "Soft warm cinematic impact of a thick glass slab set down firmly, solid mid body with a short crystalline shimmer tail, modern logo reveal hit, clean, no sub bass, not boomy, no shattering",
+      "segundos": 1.2,
+      "influencia": 0.5,
+      "familia": "hit",
+      "max_graves": 0.6,
+      "max_agudos": 0.6
+    },
+    "lg-teclado": {
+      "prompt": "Fast typing on a smooth glass touchscreen keyboard, about fourteen soft separate glassy taps with tiny pauses, close and dry, no music, no voice",
+      "segundos": 3.0,
+      "influencia": 0.6,
+      "familia": "swell",
+      "max_activa": 3.2,
+      "max_agudos": 0.6,
+      "cortar": 8
+    }
+  }
+}
