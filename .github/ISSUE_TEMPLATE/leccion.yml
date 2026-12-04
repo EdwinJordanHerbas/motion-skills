@@ -16,7 +16,9 @@ body:
     attributes:
       label: Skill
       options:
-        - video-demo-saas
+        - motion-direccion
+        - motion-3d
+        - interfaces-ui
     validations:
       required: true
   - type: input

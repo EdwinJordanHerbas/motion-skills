@@ -28,6 +28,7 @@ Una lección por issue o por PR.
 2. Agrupa las lecciones que apuntan a lo mismo.
 3. Cuando una regla se repite, la escribe en la skill con sus palabras y saca una versión nueva (`metadata.version` en su `SKILL.md` y `version` de su plugin en `.claude-plugin/marketplace.json`), citando los issues o PR que la motivaron.
 4. Mantiene `lecciones/PLANTILLA.md` y el `assets/leccion.md` de cada skill idénticos.
+5. Antes de cada versión pasa `uv run herramientas/comprobar.py`, que también corre en cada PR: enlaces rotos, archivos repetidos entre skills, versiones y tamaño de cada `SKILL.md`.
 
 ## Términos de las aportaciones
 

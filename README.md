@@ -1,18 +1,20 @@
 # motion-skills
 
-Skills de motion graphics para tu IA, en español: vídeos verticales de producto hechos con código, con [Remotion](https://www.remotion.dev) y three.js, y revisados con medidas en lugar de a ojo. Cada skill trae su método, sus scripts de medida y, cuando hace falta, una plantilla lista para rellenar.
+Skills de motion graphics para tu IA, en español: vídeos de producto y de marca hechos con código, con [Remotion](https://www.remotion.dev), Blender y three.js, y revisados con medidas en lugar de a ojo. Están separadas por oficio: una dirige y las otras construyen lo que se ve.
 
 Siguen el formato abierto [Agent Skills](https://agentskills.io/specification), así que funcionan con Claude Code y con otros agentes compatibles.
 
-> El repositorio se llamaba `video-demo-saas`. La dirección vieja redirige aquí.
+> El repositorio se llamaba `video-demo-saas`, y la skill principal también: ahora es `motion-direccion`. La dirección vieja del repositorio redirige aquí.
 
 ## Skills
 
 | Skill | Para qué |
 |---|---|
-| [`video-demo-saas`](skills/video-demo-saas/README.md) | Vídeo demo vertical de un SaaS (1080×1920, unos 33 s). Trae la plantilla «Tu marca»: dispositivos 3D con tu interfaz real, rótulos que se leen sin sonido y un sonido sin silencios muertos. |
+| [`motion-direccion`](skills/motion-direccion/README.md) | **La que dirige.** Gancho y guion, criterio visual, la imagen colgada de la música, sonido y voz, revisión medida y formatos (reel vertical, horizontal, bucle de escaparate, réplica). Recicla una galería propia de sonidos, música y modelos. |
+| [`motion-3d`](skills/motion-3d/README.md) | Objetos, escenarios, luz y cámara renderizados en Blender por scripts y compuestos en Remotion; dispositivos en three.js. |
+| [`interfaces-ui`](skills/interfaces-ui/README.md) | Kit de 24 elementos de interfaz animados, cristal líquido y cifras de movimiento medidas. |
 
-Cada skill es un plugin aparte: instala solo las que vayas a usar.
+`motion-direccion` es la base: las otras dos tiran de sus scripts de medida, de su sonido y de su galería. Cada una es un plugin aparte.
 
 ## Instalación
 
@@ -22,14 +24,18 @@ En una sesión de Claude Code:
 
 ```
 /plugin marketplace add EdwinJordanHerbas/motion-skills
-/plugin install video-demo-saas@edwinjordanherbas
+/plugin install motion-direccion@edwinjordanherbas
+/plugin install motion-3d@edwinjordanherbas
+/plugin install interfaces-ui@edwinjordanherbas
 ```
 
 O desde la terminal:
 
 ```bash
 claude plugin marketplace add EdwinJordanHerbas/motion-skills
-claude plugin install video-demo-saas@edwinjordanherbas
+claude plugin install motion-direccion@edwinjordanherbas
+claude plugin install motion-3d@edwinjordanherbas
+claude plugin install interfaces-ui@edwinjordanherbas
 ```
 
 Para recibir versiones nuevas: `claude plugin marketplace update edwinjordanherbas` y `claude plugin update <skill>@edwinjordanherbas`.
@@ -37,7 +43,9 @@ Para recibir versiones nuevas: `claude plugin marketplace update edwinjordanherb
 ### Cualquier agente compatible, con `npx skills`
 
 ```bash
-npx skills add EdwinJordanHerbas/motion-skills --skill video-demo-saas
+npx skills add EdwinJordanHerbas/motion-skills --skill motion-direccion
+npx skills add EdwinJordanHerbas/motion-skills --skill motion-3d
+npx skills add EdwinJordanHerbas/motion-skills --skill interfaces-ui
 ```
 
 Sin `--skill`, la CLI [`skills`](https://github.com/vercel-labs/skills) te enseña todas para que elijas. También detecta tus agentes y te deja elegir dónde instalarla. Para actualizar: `npx skills update <skill>`.
@@ -56,6 +64,8 @@ Los comunes. Cada skill dice en su README lo que necesita además.
 - **Un proyecto Remotion 4.** Las skills no instalan nada en tu proyecto: te guían para hacerlo.
 - **[uv](https://docs.astral.sh/uv/)** para los scripts de Python (Python 3.10 o posterior). Cada script declara sus dependencias y `uv run` las instala solas.
 - **[ffmpeg](https://ffmpeg.org/download.html)** para sacar fotogramas y revisar audio.
+- **Blender 4.2 o posterior** para `motion-3d`.
+- **Una galería propia** fuera del repositorio, en la ruta de `MOTION_GALERIA` (ver [`motion-direccion`](skills/motion-direccion/README.md)).
 - **Sonido opcional con [ElevenLabs](https://elevenlabs.io)**, con tu propia clave en la variable de entorno `ELEVENLABS_API_KEY`, nunca en archivos. El plan gratuito no permite uso comercial ([precios](https://elevenlabs.io/pricing), [términos](https://elevenlabs.io/terms-of-use)).
 
 ## Licencia de Remotion
@@ -84,6 +94,7 @@ skills/<skill>/        cada skill: SKILL.md, README.md, CHANGELOG.md, references
 .claude-plugin/        el marketplace de Claude Code: un plugin por skill
 lecciones/<skill>/     lecciones aportadas por quienes usan cada skill; la plantilla, en lecciones/PLANTILLA.md
 pruebas/<skill>/       encargos fijos para comparar versiones de cada skill
+herramientas/          comprobar.py: enlaces, duplicados, versiones y tamaño de cada SKILL.md (corre en cada PR)
 ```
 
 ## Aportar
